@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RecipeApp Flow Demo</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="phone-frame">
+        <header class="status-bar">
+          <span class="status-time">9:41</span>
+          <span class="status-signal">5G</span>
+        </header>
+
+        <div class="screen" id="tiktok-screen">
+          <div class="video-card">
+            <div class="video-thumbnail">
+              <span class="play-icon">▶</span>
+            </div>
+            <div class="video-meta">
+              <h1 class="video-title">Ground Turkey &amp; Sweet Potato Skillet</h1>
+              <p class="video-creator">@chefjules</p>
+              <p class="video-desc">
+                One-pan weeknight dinner with lean protein, hearty veggies, and big flavor.
+              </p>
+            </div>
+          </div>
+          <button class="primary-button" id="share-button">Share</button>
+        </div>
+
+        <div class="screen screen-hidden" id="share-menu">
+          <h2 class="share-heading">Share to</h2>
+          <div class="share-grid">
+            <button class="share-app-button" id="recipe-app-button">
+              <span class="app-icon">🍳</span>
+              <span class="app-name">RecipeApp</span>
+            </button>
+            <div class="share-placeholder">Messages</div>
+            <div class="share-placeholder">Save Video</div>
+            <div class="share-placeholder">Stories</div>
+          </div>
+          <button class="secondary-button" id="cancel-share">Cancel</button>
+        </div>
+
+        <div class="screen screen-hidden recipe-screen" id="recipe-loading">
+          <div class="recipe-scroll recipe-loading-content">
+            <div class="recipe-logo">🍳 RecipeApp</div>
+            <p class="loading-text">Loading your video…</p>
+            <div class="spinner"></div>
+          </div>
+          <nav class="recipe-nav">
+            <button class="nav-item nav-item-active" data-target="discover">Discover</button>
+            <button class="nav-item" data-target="my-recipes">My Recipes</button>
+            <button class="nav-item" data-target="profile">Profile</button>
+          </nav>
+        </div>
+
+        <div class="screen screen-hidden recipe-screen" id="recipe-summary">
+          <div class="recipe-scroll">
+            <section class="recipe-section" data-section="discover">
+              <div class="summary-header">
+                <div class="summary-avatar">🍳</div>
+                <div>
+                  <h2 class="summary-title">RecipeApp</h2>
+                  <p class="summary-subtitle">Video summary ready</p>
+                </div>
+              </div>
+              <article class="summary-card">
+                <h3 class="summary-heading">Ground Turkey &amp; Sweet Potato Skillet</h3>
+                <h4 class="summary-subheading">Ingredients</h4>
+                <ul class="summary-list summary-list-ingredients">
+                  <li>1 lb ground turkey</li>
+                  <li>2 medium sweet potatoes, peeled and diced</li>
+                  <li>1 yellow onion, diced</li>
+                  <li>2 cloves garlic, minced</li>
+                  <li>1 cup baby spinach</li>
+                  <li>1/2 cup chicken stock</li>
+                  <li>1 tsp smoked paprika + 1/2 tsp cumin</li>
+                  <li>Salt, pepper, olive oil, lime</li>
+                </ul>
+                <h4 class="summary-subheading">Steps</h4>
+                <ul class="summary-list">
+                  <li>Brown ground turkey with olive oil, diced onion, and garlic.</li>
+                  <li>Add cubed sweet potatoes and cook until fork tender.</li>
+                  <li>Stir in smoked paprika, cumin, and a splash of chicken stock.</li>
+                  <li>Finish with baby spinach and a squeeze of lime for brightness.</li>
+                </ul>
+                <p class="summary-note">
+                  Tip: Top with crumbled feta or avocado slices for extra creaminess.
+                </p>
+              </article>
+              <section class="inline-share-menu">
+                <h2 class="share-heading">Share to</h2>
+                <div class="share-grid">
+                  <button class="share-app-button share-app-button-active">
+                    <span class="app-icon">🍳</span>
+                    <span class="app-name">RecipeApp</span>
+                  </button>
+                  <div class="share-placeholder">Messages</div>
+                  <div class="share-placeholder">Save Video</div>
+                  <div class="share-placeholder">Stories</div>
+                </div>
+              </section>
+              <button class="secondary-button back-button" id="back-to-tiktok">
+                Back to TikTok
+              </button>
+            </section>
+            <section class="recipe-section recipe-section-hidden" data-section="my-recipes">
+              <div class="section-header">
+                <h3 class="section-title">Protein-Focused Favorites</h3>
+                <p class="section-subtitle">Hit your macro goals with these high-protein saves.</p>
+              </div>
+              <ul class="recipe-library">
+                <li class="recipe-library-item">
+                  <span class="recipe-library-name">Turkey &amp; Quinoa Stuffed Peppers</span>
+                  <span class="recipe-library-macros">34g P · 28g C · 12g F</span>
+                </li>
+                <li class="recipe-library-item">
+                  <span class="recipe-library-name">Garlic Herb Chicken Meal Prep Bowls</span>
+                  <span class="recipe-library-macros">42g P · 32g C · 14g F</span>
+                </li>
+                <li class="recipe-library-item">
+                  <span class="recipe-library-name">Salmon &amp; Lentil Power Salad</span>
+                  <span class="recipe-library-macros">38g P · 35g C · 18g F</span>
+                </li>
+                <li class="recipe-library-item">
+                  <span class="recipe-library-name">Greek Yogurt Chicken Wraps</span>
+                  <span class="recipe-library-macros">30g P · 22g C · 11g F</span>
+                </li>
+                <li class="recipe-library-item">
+                  <span class="recipe-library-name">Spicy Tofu &amp; Edamame Stir Fry</span>
+                  <span class="recipe-library-macros">28g P · 26g C · 13g F</span>
+                </li>
+                <li class="recipe-library-item">
+                  <span class="recipe-library-name">Lean Beef &amp; Broccoli Noodles</span>
+                  <span class="recipe-library-macros">36g P · 42g C · 16g F</span>
+                </li>
+                <li class="recipe-library-item">
+                  <span class="recipe-library-name">Chili Lime Shrimp Tacos</span>
+                  <span class="recipe-library-macros">33g P · 29g C · 12g F</span>
+                </li>
+              </ul>
+            </section>
+            <section class="recipe-section recipe-section-hidden" data-section="profile">
+              <div class="section-header">
+                <h3 class="section-title">Profile coming soon</h3>
+                <p class="section-subtitle">
+                  Personalize nutrition targets, saved collections, and grocery sync in the next release.
+                </p>
+              </div>
+            </section>
+          </div>
+          <nav class="recipe-nav">
+            <button class="nav-item nav-item-active" data-target="discover">Discover</button>
+            <button class="nav-item" data-target="my-recipes">My Recipes</button>
+            <button class="nav-item" data-target="profile">Profile</button>
+          </nav>
+        </div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
